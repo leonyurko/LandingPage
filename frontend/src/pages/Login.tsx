@@ -25,22 +25,6 @@ const Login: React.FC = () => {
     }
   };
 
-  const handleSignup = async () => {
-    try {
-      const { error } = await supabase.auth.signUp({
-        email: 'petroadmin@luxuryapartments.com',
-        password: 'petro12345678',
-        options: {
-          emailRedirectTo: undefined,
-        }
-      });
-      if (error) throw error;
-      alert('Admin user created successfully! You can now login with username: petroadmin');
-    } catch (error: any) {
-      alert(error.error_description || error.message);
-    }
-  };
-
   return (
     <div className="min-h-screen bg-white flex items-center justify-center relative overflow-hidden">
       {/* Background Image */}
